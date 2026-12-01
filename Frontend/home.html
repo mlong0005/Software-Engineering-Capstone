@@ -27,5 +27,15 @@
         </nav>
       </div>
     </header>
+    <p id="welcomeMessage"></p>
+
+  <script>
+      const user = JSON.parse(sessionStorage.getItem("orebitUser"));
+
+      if (user) {
+          document.getElementById("welcomeMessage").textContent =
+              "Welcome, " + user.name + "!";
+      }
+  </script>
 </body>
 </html>
