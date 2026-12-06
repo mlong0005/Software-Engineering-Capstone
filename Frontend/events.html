@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles/navbar.css">
-    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/events.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
@@ -28,8 +28,37 @@
         </nav>
       </div>
     </header>
-    <div class="events-container">
-        <h2>Events</h2>
-        <h6>Upcoming Events</h6>
-    </div>
+
+     <main class="events-container">
+      <h2 class="section-header">Events</h2>
+      <div class="events-grid" id="eventsGrid"> <!-- Events will be inserted here from the events.py file --> </div>
+    </main>
+
+    <!-- Once again, I have no experience with json files, so I will also be utilizing AI. -->
+
+    <script>
+    fetch('events.json')
+      .then(res => res.json())
+      .then(events => {
+        const grid = document.getElementById('eventsGrid');
+        
+        grid.innerHTML = events.map(event => `
+          <article class="event-card">
+            <a href="${event.url}" class="card-link">
+              <div class="event-image">
+                <img src="${event.image}" alt="${event.title}">
+              </div>
+
+              <div class="event-content">
+                <h3 class="event-title">${event.title}</h3>
+                <p class="event-location">${event.location}</p>
+                <p class="event-datetime">${event.date} • ${event.time}</p>
+              </div>
+            </a>
+          </article>
+        `).join('');
+      })
+      .catch(err => console.error("Failed to load events:", err));
+</script>
+
 </body>
