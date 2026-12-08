@@ -182,6 +182,59 @@ def chat():
     return jsonify(result)
 
 
+# Local demonstration only. Never uses Microsoft Graph or the real database.
+DEMO_ROOMS = {'demo-a': 'Demo Study Room A', 'demo-b': 'Demo Study Room B',
+              'demo-c': 'Demo Meeting Room C'}
+
+
+def demo_db():
+    db = sqlite3.connect(Path(__file__).with_name('orebit_demo.db'), timeout=10)
+    db.row_factory = sqlite3.Row
+    db.execute("CREATE TABLE IF NOT EXISTS reservations (id INTEGER PRIMARY KEY, room TEXT, title TEXT, start TEXT, end TEXT, status TEXT DEFAULT 'pending')")
+    return db
+
+
+def demo_conflict(db, room, start, end):
+    return db.execute("SELECT id FROM reservations WHERE room=? AND status='pending' AND start < ? AND end > ?", (room, end, start)).fetchone()
+
+
+@app.route('/api/demo/<path:action>', methods=['GET', 'POST'])
+def demo(action):
+    if os.environ.get('OREBIT_DEMO') != '1' or request.remote_addr not in ('127.0.0.1', '::1'):
+        return jsonify(error='Local demo mode is disabled'), 404
+    if action == 'rooms' and request.method == 'GET':
+        return jsonify(value=[{'emailAddress': key, 'displayName': name} for key, name in DEMO_ROOMS.items()])
+    with demo_db() as db:
+        if action == 'reservations' and request.method == 'GET':
+            return jsonify([dict(row) for row in db.execute('SELECT * FROM reservations ORDER BY id DESC')])
+        if request.method == 'POST' and action in ('availability', 'reservations'):
+            try:
+                data = request.get_json() or {}
+                start, end = dates(data)
+                room = data['room']
+                if room not in DEMO_ROOMS:
+                    raise ValueError()
+                title = data.get('title', '').strip()
+                if action == 'reservations' and not title:
+                    raise ValueError()
+            except (KeyError, ValueError, TypeError, AttributeError):
+                return jsonify(error='Select a demo room, valid dates and a title for requests'), 400
+            db.execute('BEGIN IMMEDIATE')
+            conflict = demo_conflict(db, room, start, end)
+            if action == 'availability':
+                return jsonify(value=[{'availabilityView': '2' if conflict else '0'}])
+            if conflict:
+                return jsonify(error='Demo reservation conflict'), 409
+            cursor = db.execute('INSERT INTO reservations(room,title,start,end) VALUES(?,?,?,?)', (room,title,start,end))
+            return jsonify(id=cursor.lastrowid, status='pending'), 201
+        if request.method == 'POST' and action.startswith('reservations/') and action.endswith('/cancel'):
+            parts = action.split('/')
+            if len(parts) == 3 and parts[1].isdigit():
+                changed = db.execute("UPDATE reservations SET status='cancelled' WHERE id=? AND status='pending'", (int(parts[1]),)).rowcount
+                return (jsonify(status='cancelled'), 200) if changed else (jsonify(error='Pending demo reservation not found'), 404)
+    return jsonify(error='Unknown demo action'), 404
+
+
 init_db()
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port=5000)

@@ -12,7 +12,7 @@ const msalConfig = {
     }
 };
 
-const msalInstance = new PublicClientApplication(msalConfig);
+export const msalInstance = new PublicClientApplication(msalConfig);
 
 await msalInstance.initialize();
 
@@ -22,7 +22,7 @@ const loginStatus = document.getElementById("loginStatus");
 
 let loginInProgress = false;
 
-loginButton.addEventListener("click", async () => {
+loginButton?.addEventListener("click", async () => {
     if (loginInProgress) return;
 
     loginInProgress = true;
@@ -37,6 +37,7 @@ loginButton.addEventListener("click", async () => {
         });
 
         const account = result.account;
+        msalInstance.setActiveAccount(account);
 
         sessionStorage.setItem("orebitUser", JSON.stringify({
             name: account.name,

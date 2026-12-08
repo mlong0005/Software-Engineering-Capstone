@@ -8,6 +8,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
     <title>Ore-Bit Connect</title>
+    <style>
+      main { max-width: 850px; margin: 25px auto; padding: 16px; font-family: 'Space Grotesk', sans-serif; }
+      section { border: 1px solid #ccc; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+      label { display: block; margin-top: 12px; }
+      input, select, button { font: inherit; padding: 8px; margin: 5px 0; max-width: 100%; }
+      button { background: #005f40; color: white; border: 0; border-radius: 4px; cursor: pointer; }
+    </style>
 </head>
 <body>
     <header>
@@ -27,15 +34,38 @@
         </nav>
       </div>
     </header>
-    <p id="welcomeMessage"></p>
-
-  <script>
-      const user = JSON.parse(sessionStorage.getItem("orebitUser"));
-
-      if (user) {
-          document.getElementById("welcomeMessage").textContent =
-              "Welcome, " + user.name + "!";
-      }
-  </script>
+    <main>
+      <p id="welcomeMessage"></p>
+      <section>
+        <h2>Campus Chatbot</h2>
+        <form id="chatForm">
+          <label for="question">Ask a question about Missouri S&amp;T</label>
+          <input id="question" required maxlength="1000">
+          <button>Ask</button>
+        </form>
+        <div id="answer" aria-live="polite"></div>
+      </section>
+      <section>
+        <h2>Room Reservations</h2>
+        <button id="loadRooms">Load rooms</button>
+        <form id="roomForm">
+          <label for="room">Room</label>
+          <select id="room" required><option value="">Select a room</option></select>
+          <label for="title">Reservation title</label>
+          <input id="title" required>
+          <label for="start">Start (local time)</label>
+          <input id="start" type="datetime-local" required>
+          <label for="end">End (local time)</label>
+          <input id="end" type="datetime-local" required>
+          <button type="button" id="checkRoom">Check availability</button>
+          <button>Request reservation</button>
+        </form>
+        <p id="roomStatus" aria-live="polite"></p>
+        <p>Requests remain pending and do not confirm a university room booking.</p>
+        <button id="myReservations">My reservations</button>
+        <div id="reservations"></div>
+      </section>
+    </main>
+    <script type="module" src="js/home.js"></script>
 </body>
 </html>
