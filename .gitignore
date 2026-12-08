@@ -5,3 +5,6 @@ node_modules/
 dist/
 .venv/
 __psycache__/
+__pycache__/
+Backend/*.db
+Backend/*.db-*
