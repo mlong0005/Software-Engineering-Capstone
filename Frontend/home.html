@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles/navbar.css">
+    <link rel="stylesheet" href="styles/portal.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
-    <title>Ore-Bit Connect</title>
+    <title>Home | Ore-Bit Connect</title>
 </head>
 <body>
     <header>
@@ -18,24 +19,42 @@
           <img src=images/logo.png />  <!--Ore-Bit Logo-->
           <span>Ore-Bit Connect</span>
         </div>
-        <nav>
+        <nav aria-label="Main navigation">
           <ul>
-            <li><a href="home.html">Home</a></li>
+            <li><a href="home.html" aria-current="page">Home</a></li>
             <li><a href="events.html">Events</a></li>
+            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="chatbot.html">Chatbot</a></li>
             <li><a href="index.html">Logout</a></li>
           </ul>
         </nav>
       </div>
     </header>
-    <p id="welcomeMessage"></p>
+  <main class="portal">
+      <section class="hero">
+          <h1 id="welcome">Welcome, Miner!</h1>
+          <p>Find campus events, explore study spaces, and get answers about Missouri S&amp;T in one place.</p>
+      </section>
+      <p class="mode" id="mode"></p>
+      <div class="grid">
+          <section class="panel">
+              <h2>Campus events</h2>
+              <p>See what is happening on campus and find activities through MinerLink.</p>
+              <a class="button" href="events.html">Explore events</a>
+          </section>
+          <section class="panel">
+              <h2>Rooms &amp; study spaces</h2>
+              <p>Explore study spaces, create local reservations, and access official S&amp;T booking services.</p>
+              <a class="button" href="rooms.html">Find a room</a>
+          </section>
+          <section class="panel">
+              <h2>S&amp;T assistant</h2>
+              <p>Ask about your degree, registration, student services, events and campus resources.</p>
+              <a class="button" href="chatbot.html">Ask Ore-Bit</a>
+          </section>
+      </div>
+  </main>
 
-  <script>
-      const user = JSON.parse(sessionStorage.getItem("orebitUser"));
-
-      if (user) {
-          document.getElementById("welcomeMessage").textContent =
-              "Welcome, " + user.name + "!";
-      }
-  </script>
+  <script type="module" src="js/home.js"></script>
 </body>
 </html>

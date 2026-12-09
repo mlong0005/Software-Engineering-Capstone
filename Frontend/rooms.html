@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Rooms | Ore-Bit Connect</title>
+        <link rel="stylesheet" href="styles/navbar.css">
+        <link rel="stylesheet" href="styles/portal.css">
+        <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    </head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <img src="images/logo.png" alt="Ore-Bit logo">
+                <span>Ore-Bit Connect</span>
+            </div>
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="rooms.html" aria-current="page">Rooms</a></li>
+                    <li><a href="chatbot.html">Chatbot</a></li>
+                    <li><a href="index.html">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+<main class="portal">
+    <section class="hero">
+        <h1>Rooms &amp; study spaces</h1>
+        <p>Discover real campus booking services and check Microsoft Outlook room availability.</p>
+    </section>
+    <p id="mode" class="mode"></p>
+<div class="grid">
+    <section class="panel">
+        <h2>Library study rooms</h2>
+        <p>Reserve group or individual study rooms, conference rooms and other spaces through the library's reservation system.</p>
+        <a class="button" href="https://libcal.mst.edu/" target="_blank" rel="noopener">Open LibCal</a>
+    </section><section class="panel">
+        <h2>Campus meeting rooms</h2>
+        <p>Check shared spaces, Miner Oasis, media studios and huddle spaces. Eligibility and rules vary by space.</p>
+        <a class="button secondary" href="https://facilities.mst.edu/meetingroomsforstudents/" target="_blank" rel="noopener">S&amp;T room instructions</a>
+        <p>
+            <a href="https://outlook.office.com/calendar/" target="_blank" rel="noopener">Open Outlook calendar</a>
+        </p>
+    </section><section class="panel">
+        <h2>Classrooms &amp; venues</h2>
+        <p>Academic classrooms use 25Live; other campus venues may use EMS.</p>
+        <a class="button secondary" href="https://registrar.mst.edu/links/reservations/" target="_blank" rel="noopener">Reservation options</a>
+    </section>
+</div>
+<section class="panel">
+    <h2>Outlook availability</h2>
+    <p id="roomIntro">Connect your university account to load S&amp;T shared rooms.</p>
+    <div class="actions"><button id="loadRooms" type="button">Load Outlook rooms</button>
+        <a class="button secondary" href="index.html" id="signIn">Sign in</a>
+    </div>
+    <form id="roomForm">
+        <label for="room">Room</label>
+        <select id="room" required disabled>
+            <option value="">Load rooms first</option>
+        </select>
+        <div class="fields">
+            <div>
+                <label for="start">Start (your device's local time)</label>
+                <input id="start" type="datetime-local" step="900" required>
+            </div><div>
+                <label for="end">End (your device's local time)</label>
+                <input id="end" type="datetime-local" step="900" required>
+            </div></div>
+            <label for="title">Meeting title</label>
+            <input id="title" maxlength="120" placeholder="Study session">
+            <div class="actions">
+                <button id="check" type="submit" disabled>Check availability</button>
+                <button id="reserve" type="button" disabled>Send Outlook request</button>
+            </div>
+        </form>
+        <p id="roomStatus" class="status" role="status" aria-live="polite"></p>
+        <p id="bookingResult"></p>
+        <p class="small">Free/busy results are a snapshot, not a guarantee. A real request is confirmed only after the room accepts the invitation. Manage or cancel invitations in Outlook.</p>
+    </section>
+</main>
+<script type="module" src="js/rooms.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Chatbot | Ore-Bit Connect</title>
+        <link rel="stylesheet" href="styles/navbar.css">
+        <link rel="stylesheet" href="styles/portal.css">
+        <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet"></head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <img src="images/logo.png" alt="Ore-Bit logo">
+                <span>Ore-Bit Connect</span>
+            </div>
+            <nav aria-label="Main navigation">
+                <ul><li><a href="home.html">Home</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="rooms.html">Rooms</a></li>
+                    <li><a href="chatbot.html" aria-current="page">Chatbot</a></li>
+                    <li><a href="index.html">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+<main class="portal">
+    <section class="hero">
+        <h1>S&amp;T Assistant</h1><p>Ask about Missouri S&amp;T and find answers with official university sources.</p>
+    </section>
+    <p class="mode" id="mode"></p>
+    <section class="panel">
+        <label for="major">Major (optional)</label>
+        <select id="major">
+            <option value="">General campus information</option>
+            <option>Computer Science</option>
+            <option>Computer Engineering</option>
+            <option>Mechanical Engineering</option>
+            <option>Electrical Engineering</option>
+            <option>Other major</option>
+        </select><div id="chatLog" class="chat-log" role="log" aria-live="polite">
+            <div class="message assistant">Hi, Miner! Ask me about degree requirements, study rooms, registration, or campus resources.</div>
+        </div>
+        <div class="actions" id="suggestions">
+            <button type="button" class="secondary">What are my degree requirements?</button>
+            <button type="button" class="secondary">How do I reserve a study room?</button>
+            <button type="button" class="secondary">What events are coming up?</button>
+            <button type="button" class="secondary">Where can I get tutoring?</button>
+        </div><form class="chat-form" id="chatForm">
+            <textarea id="question" aria-label="Question" maxlength="1000" required placeholder="Ask a question about S&amp;T..."></textarea>
+            <button id="send" type="submit">Send</button>
+        </form>
+        <p class="small">Uses a curated university knowledge base and the local MinerLink event snapshot. Not a generative AI model or live academic advisor. Check your catalog year and official sources.</p>
+    </section>
+</main>
+<script type="module" src="js/chatbot.js"></script>
+</body>
+</html>
